@@ -1,0 +1,33 @@
+# .dockerignore
+
+# Python stuff
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Git stuff
+.git/
+.gitignore
+
+# IDE / OS stuff
+.vscode/
+.idea/
+*.DS_Store
+
+# Docker stuff
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Output/Temp/Cache (avoid copying old results into image)
+output/
+temp/
+tts_cache/
+whisper_cache/
+*.log
+
+# Don't exclude the script needed for build
+# accept_xtts_license.py

@@ -1,0 +1,8 @@
+.env
+venv
+__pycache__
+output
+Wav2Lip/__pycache__
+diff2lip
+output
+output_generated

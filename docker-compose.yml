@@ -1,0 +1,33 @@
+# docker-compose.yml (Modified)
+
+# version: '3.8' # Remove this line to avoid the warning
+
+services:
+
+  # FastAPI Application Service
+  app:
+    build: .
+    container_name: ai_video_assistant_app
+    env_file:
+      - .env
+    # +++ ADD Environment section for non-interactive license acceptance +++
+    environment:
+      - COQUI_TOS_AGREED=1 # Auto-accepts Coqui CPML for XTTS at runtime
+    # +++ END Environment section +++
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount the output directory to persist generated videos on the host
+      - ./output:/app/output
+      # Mount the temp directory (needed by Wav2Lip)
+      - ./temp:/app/temp
+      # +++ ADD Mount for TTS cache directory +++
+      # This persists downloaded models on your host machine in ./.tts_cache
+      - ./.tts_cache:/app/.tts_cache
+      # +++ END Volume mount +++
+    restart: unless-stopped
+
+# Optional: Define named volumes if needed later (e.g., for local DB)
+# volumes:
+#   some_data_volume:
+#     driver: local
