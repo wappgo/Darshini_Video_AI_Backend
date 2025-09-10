@@ -1,4 +1,4 @@
-# Diff2Lip - Audio-Driven Lip Sync
+# Diff2Lip - Based Video AI Voice assistant 
 
 **Diff2Lip** is a deep learning project that generates realistic lip-synced videos from input audio and a target video/image.
 
